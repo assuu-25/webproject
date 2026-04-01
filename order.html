@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N.R. Market</title>
+
+<link rel="stylesheet" href="order.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="top-header">
+  <h1>N.R. Market</h1>
+
+  <div class="search-box">
+    <input type="text" placeholder="Search products...">
+    <button><i class="fa fa-search"></i></button>
+  </div>
+</header>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+  <ul class="nav-menu">
+    <li><a href="index.html">Dashboard</a></li>
+    <li><a href="products.html">Product Listing</a></li>
+    <li><a href="categories.html">Categories</a></li>
+    <li><a href="cart.html">Cart</a></li>
+    <li><a href="checkout.html">Checkout</a></li>
+    <li><a href="seller.html">Seller Dashboard</a></li>
+    <li><a href="order.html">Order History</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <a href="login.html" class="login-btn">Login</a>
+    <a href="register.html" class="register-btn">Register</a>
+  </div>
+</nav>
+
+<!-- ================= ORDER HISTORY ================= -->
+<section class="orders">
+
+  <h2>Your Orders</h2>
+
+  <div id="order-list"></div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <div class="footer-section">
+      <h3>N.R. Market</h3>
+      <p>Your one-stop online marketplace for buying and selling products.</p>
+    </div>
+
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="checkout.html">Checkout</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>Contact</h4>
+      <p>Email: support@nrmarket.com</p>
+      <p>Phone: +880 1817220012</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 N.R. Market | All Rights Reserved</p>
+  </div>
+
+</footer>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+
+// CART COUNT
+function updateCartCount(){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  document.getElementById("cart-count").innerText = cart.length;
+}
+
+// DISPLAY ORDERS
+function displayOrders(){
+  const orders = JSON.parse(localStorage.getItem("orders")) || [];
+  const container = document.getElementById("order-list");
+
+  container.innerHTML = "";
+
+  if(orders.length === 0){
+    container.innerHTML = "<p>No orders yet.</p>";
+    return;
+  }
+
+  orders.forEach(order => {
+
+    let itemsHTML = "";
+
+    order.items.forEach(item => {
+      itemsHTML += `<li>${item.name} - $${item.price}</li>`;
+    });
+
+    container.innerHTML += `
+      <div class="order-card">
+        <h3>Order Date: ${order.date}</h3>
+        <ul>${itemsHTML}</ul>
+        <h4>Total: $${order.total}</h4>
+      </div>
+    `;
+  });
+}
+
+// INIT
+updateCartCount();
+displayOrders();
+
+</script>
+
+</body>
+</html>

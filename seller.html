@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N.R. Market</title>
+
+<link rel="stylesheet" href="seller.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="top-header">
+  <h1>N.R. Market</h1>
+
+  <div class="search-box">
+    <input type="text" placeholder="Search products...">
+    <button><i class="fa fa-search"></i></button>
+  </div>
+</header>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+  <ul class="nav-menu">
+    <li><a href="index.html">Dashboard</a></li>
+    <li><a href="products.html">Product Listing</a></li>
+    <li><a href="categories.html">Categories</a></li>
+    <li><a href="cart.html">Cart</a></li>
+    <li><a href="checkout.html">Checkout</a></li>
+    <li><a href="seller.html">Seller Dashboard</a></li>
+    <li><a href="order.html">Order History</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <a href="login.html" class="login-btn">Login</a>
+    <a href="register.html" class="register-btn">Register</a>
+  </div>
+</nav>
+
+<!-- ================= DASHBOARD ================= -->
+<section class="dashboard">
+
+  <!-- ADD PRODUCT -->
+  <div class="form-section">
+    <h2>Add Product</h2>
+
+    <input type="text" id="pname" placeholder="Product Name">
+    <input type="number" id="pprice" placeholder="Price">
+
+    <select id="pcategory">
+      <option value="electronics">Electronics</option>
+      <option value="fashion">Fashion</option>
+      <option value="home">Home</option>
+      <option value="sports">Sports</option>
+    </select>
+
+    <input type="file" id="pimage" accept="image/*">
+
+    <img id="preview" style="width:100px; display:none; margin:10px 0;">
+
+    <button onclick="addProduct()">Add Product</button>
+  </div>
+
+  <!-- PRODUCT LIST -->
+  <div class="list-section">
+    <h2>Your Products</h2>
+
+    <div id="product-list"></div>
+  </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <div class="footer-section">
+      <h3>N.R. Market</h3>
+      <p>Your one-stop online marketplace for buying and selling products.</p>
+    </div>
+
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="checkout.html">Checkout</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>Contact</h4>
+      <p>Email: support@nrmarket.com</p>
+      <p>Phone: +880 1817220012</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 N.R. Market | All Rights Reserved</p>
+  </div>
+
+</footer>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+
+// CART COUNT
+function updateCartCount(){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  document.getElementById("cart-count").innerText = cart.length;
+}
+
+// GET PRODUCTS
+function getProducts(){
+  return JSON.parse(localStorage.getItem("products")) || [];
+}
+
+// SAVE PRODUCTS
+function saveProducts(products){
+  localStorage.setItem("products", JSON.stringify(products));
+}
+
+// IMAGE PREVIEW
+document.getElementById("pimage").addEventListener("change", function(){
+  const file = this.files[0];
+  if(file){
+    const reader = new FileReader();
+    reader.onload = function(e){
+      const preview = document.getElementById("preview");
+      preview.src = e.target.result;
+      preview.style.display = "block";
+    }
+    reader.readAsDataURL(file);
+  }
+});
+
+// ADD PRODUCT
+function addProduct(){
+  const name = document.getElementById("pname").value;
+  const price = document.getElementById("pprice").value;
+  const category = document.getElementById("pcategory").value;
+  const image = document.getElementById("preview").src;
+
+  if(!name || !price || !image){
+    alert("Fill all fields!");
+    return;
+  }
+
+  let products = getProducts();
+
+  products.push({name, price, category, image});
+
+  saveProducts(products);
+
+  alert("Product added!");
+
+  displayProducts();
+}
+
+// DISPLAY PRODUCTS
+function displayProducts(){
+  const list = document.getElementById("product-list");
+  const products = getProducts();
+
+  list.innerHTML = "";
+
+  products.forEach((p, index)=>{
+    list.innerHTML += `
+      <div class="product-item">
+        <img src="${p.image}">
+        <h4>${p.name}</h4>
+        <p>$${p.price}</p>
+        <button onclick="deleteProduct(${index})">Delete</button>
+      </div>
+    `;
+  });
+}
+
+// DELETE
+function deleteProduct(index){
+  let products = getProducts();
+  products.splice(index,1);
+  saveProducts(products);
+  displayProducts();
+}
+
+// INIT
+updateCartCount();
+displayProducts();
+
+</script>
+
+</body>
+</html>
